@@ -1,0 +1,307 @@
+/* ============================================
+   MD Notepad — Preview Styles
+   GitHub-flavored Markdown rendering
+   ============================================ */
+
+.preview-content {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--preview-text);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  padding: 24px 32px;
+  max-width: 100%;
+}
+
+/* Headings */
+.preview-content h1,
+.preview-content h2,
+.preview-content h3,
+.preview-content h4,
+.preview-content h5,
+.preview-content h6 {
+  margin-top: 24px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--preview-heading);
+}
+
+.preview-content h1 {
+  font-size: 2em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--preview-hr);
+}
+
+.preview-content h2 {
+  font-size: 1.5em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--preview-hr);
+}
+
+.preview-content h3 { font-size: 1.25em; }
+.preview-content h4 { font-size: 1em; }
+.preview-content h5 { font-size: 0.875em; }
+.preview-content h6 { font-size: 0.85em; color: var(--preview-blockquote-text); }
+
+/* Paragraphs */
+.preview-content p {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+/* Links */
+.preview-content a {
+  color: var(--preview-link);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.preview-content a:hover {
+  color: var(--preview-link-hover);
+  text-decoration: underline;
+}
+
+/* Bold and Italic */
+.preview-content strong { font-weight: 600; }
+.preview-content em { font-style: italic; }
+
+/* Strikethrough (GFM) */
+.preview-content del {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+/* Lists */
+.preview-content ul,
+.preview-content ol {
+  margin-top: 0;
+  margin-bottom: 16px;
+  padding-left: 2em;
+}
+
+.preview-content li {
+  margin-top: 4px;
+}
+
+.preview-content li + li {
+  margin-top: 4px;
+}
+
+.preview-content li > p {
+  margin-top: 16px;
+}
+
+/* Task Lists (GFM) */
+.preview-content .task-list-item {
+  list-style-type: none;
+  position: relative;
+  padding-left: 4px;
+}
+
+.preview-content .task-list-item input[type="checkbox"] {
+  margin-right: 8px;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+  accent-color: var(--accent);
+}
+
+/* Inline Code */
+.preview-content code {
+  padding: 0.2em 0.4em;
+  margin: 0;
+  font-size: 85%;
+  background-color: var(--preview-code-bg);
+  border: 1px solid var(--preview-code-border);
+  border-radius: 6px;
+  font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+  color: var(--preview-code-text);
+}
+
+/* Code Blocks */
+.preview-content pre {
+  margin-top: 0;
+  margin-bottom: 16px;
+  padding: 16px;
+  overflow: auto;
+  font-size: 85%;
+  line-height: 1.45;
+  background-color: var(--preview-code-bg);
+  border: 1px solid var(--preview-code-border);
+  border-radius: 6px;
+  position: relative;
+}
+
+.preview-content pre code {
+  display: block;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  font-size: 100%;
+  line-height: inherit;
+  word-wrap: normal;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+/* Code block language label */
+.preview-content pre[data-lang]::before {
+  content: attr(data-lang);
+  position: absolute;
+  top: 6px;
+  right: 12px;
+  font-size: 11px;
+  font-family: 'Segoe UI', sans-serif;
+  color: var(--preview-blockquote-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.7;
+}
+
+/* Blockquotes */
+.preview-content blockquote {
+  margin: 0 0 16px 0;
+  padding: 0 16px;
+  color: var(--preview-blockquote-text);
+  border-left: 4px solid var(--preview-blockquote-border);
+}
+
+.preview-content blockquote > :first-child {
+  margin-top: 0;
+}
+
+.preview-content blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* Tables (GFM) */
+.preview-content table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin-top: 0;
+  margin-bottom: 16px;
+  width: auto;
+  max-width: 100%;
+  overflow: auto;
+  display: block;
+}
+
+.preview-content table th,
+.preview-content table td {
+  padding: 8px 16px;
+  border: 1px solid var(--preview-table-border);
+}
+
+.preview-content table th {
+  font-weight: 600;
+  background-color: var(--preview-table-header-bg);
+}
+
+.preview-content table tr:nth-child(2n) {
+  background-color: var(--preview-table-alt-bg);
+}
+
+/* Horizontal Rule */
+.preview-content hr {
+  height: 2px;
+  margin: 24px 0;
+  padding: 0;
+  background-color: var(--preview-hr);
+  border: 0;
+}
+
+/* Images */
+.preview-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: 8px 0;
+}
+
+/* Footnotes */
+.preview-content .footnotes {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--preview-hr);
+  font-size: 0.9em;
+}
+
+/* KaTeX Math */
+.preview-content .katex-display {
+  margin: 16px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 0;
+}
+
+.preview-content .katex {
+  font-size: 1.1em;
+}
+
+/* GFM Alerts */
+.preview-content .markdown-alert {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-left: 4px solid;
+  border-radius: 4px;
+}
+
+.preview-content .markdown-alert-note {
+  border-color: #0078d4;
+  background: rgba(0, 120, 212, 0.08);
+}
+
+.preview-content .markdown-alert-tip {
+  border-color: #2da44e;
+  background: rgba(45, 164, 78, 0.08);
+}
+
+.preview-content .markdown-alert-important {
+  border-color: #8250df;
+  background: rgba(130, 80, 223, 0.08);
+}
+
+.preview-content .markdown-alert-warning {
+  border-color: #d29922;
+  background: rgba(210, 153, 34, 0.08);
+}
+
+.preview-content .markdown-alert-caution {
+  border-color: #cf222e;
+  background: rgba(207, 34, 46, 0.08);
+}
+
+.preview-content .markdown-alert-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Selection */
+.preview-content ::selection {
+  background: var(--editor-selection);
+}
+
+/* Scrollbar inside preview */
+.preview-pane::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.preview-pane::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+.preview-pane::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 0;
+}
+
+.preview-pane::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}

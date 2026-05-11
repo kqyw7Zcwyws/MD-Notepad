@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="A modern Markdown & LaTeX editor with Windows Notepad-style UI. Supports GFM, KaTeX math, live preview, and works offline as a PWA.">
+  <meta name="theme-color" content="#0078d4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Untitled.md — MD Notepad</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+
+  <!-- CDN: KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
+
+  <!-- CDN: highlight.js -->
+  <link rel="stylesheet" id="hljs-theme-light" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11/build/styles/github.min.css">
+  <link rel="stylesheet" id="hljs-theme-dark" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11/build/styles/github-dark.min.css" disabled>
+  <script defer src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11/build/highlight.min.js"></script>
+
+  <!-- CDN: marked.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@14/marked.min.js"></script>
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/preview.css">
+
+  <!-- App Script -->
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div id="app">
+
+    <!-- ====== Title Bar ====== -->
+    <div class="titlebar">
+      <div class="titlebar-icon">
+        <img src="assets/icon.svg" alt="MD Notepad">
+      </div>
+      <div class="titlebar-title">
+        <span class="modified-indicator">● </span>Untitled.md — MD Notepad
+      </div>
+      <div class="titlebar-controls">
+        <button class="titlebar-btn minimize" title="Minimize" aria-label="Minimize">
+          <svg viewBox="0 0 10 10"><line x1="1" y1="5" x2="9" y2="5"/></svg>
+        </button>
+        <button class="titlebar-btn maximize" title="Maximize" aria-label="Maximize">
+          <svg viewBox="0 0 10 10"><rect x="1" y="1" width="8" height="8" rx="0.5"/></svg>
+        </button>
+        <button class="titlebar-btn close" title="Close" aria-label="Close">
+          <svg viewBox="0 0 10 10"><line x1="1" y1="1" x2="9" y2="9"/><line x1="9" y1="1" x2="1" y2="9"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ====== Menu Bar ====== -->
+    <div class="menubar">
+      <!-- File Menu -->
+      <div class="menu-item">
+        <button class="menu-trigger">File</button>
+        <div class="menu-dropdown">
+          <button class="menu-action" data-action="new-file">
+            <span class="menu-label">New</span>
+            <span class="menu-shortcut">Ctrl+N</span>
+          </button>
+          <button class="menu-action" data-action="open-file">
+            <span class="menu-label">Open...</span>
+            <span class="menu-shortcut">Ctrl+O</span>
+          </button>
+          <button class="menu-action" data-action="save-file">
+            <span class="menu-label">Save</span>
+            <span class="menu-shortcut">Ctrl+S</span>
+          </button>
+          <button class="menu-action" data-action="save-as">
+            <span class="menu-label">Save As...</span>
+            <span class="menu-shortcut">Ctrl+Shift+S</span>
+          </button>
+          <div class="menu-separator"></div>
+          <button class="menu-action" data-action="export-html">
+            <span class="menu-label">Export as HTML...</span>
+          </button>
+          <button class="menu-action" data-action="export-pdf">
+            <span class="menu-label">Export as PDF...</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Edit Menu -->
+      <div class="menu-item">
+        <button class="menu-trigger">Edit</button>
+        <div class="menu-dropdown">
+          <button class="menu-action" data-action="undo">
+            <span class="menu-label">Undo</span>
+            <span class="menu-shortcut">Ctrl+Z</span>
+          </button>
+          <button class="menu-action" data-action="redo">
+            <span class="menu-label">Redo</span>
+            <span class="menu-shortcut">Ctrl+Y</span>
+          </button>
+          <div class="menu-separator"></div>
+          <button class="menu-action" data-action="cut">
+            <span class="menu-label">Cut</span>
+            <span class="menu-shortcut">Ctrl+X</span>
+          </button>
+          <button class="menu-action" data-action="copy">
+            <span class="menu-label">Copy</span>
+            <span class="menu-shortcut">Ctrl+C</span>
+          </button>
+          <button class="menu-action" data-action="paste">
+            <span class="menu-label">Paste</span>
+            <span class="menu-shortcut">Ctrl+V</span>
+          </button>
+          <div class="menu-separator"></div>
+          <button class="menu-action" data-action="select-all">
+            <span class="menu-label">Select All</span>
+            <span class="menu-shortcut">Ctrl+A</span>
+          </button>
+          <div class="menu-separator"></div>
+          <button class="menu-action" data-action="find">
+            <span class="menu-label">Find...</span>
+            <span class="menu-shortcut">Ctrl+F</span>
+          </button>
+          <button class="menu-action" data-action="replace">
+            <span class="menu-label">Replace...</span>
+            <span class="menu-shortcut">Ctrl+H</span>
+          </button>
+          <button class="menu-action" data-action="go-to-line">
+            <span class="menu-label">Go to Line...</span>
+            <span class="menu-shortcut">Ctrl+G</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Format Menu -->
+      <div class="menu-item">
+        <button class="menu-trigger">Format</button>
+        <div class="menu-dropdown">
+          <button class="menu-action checked" data-action="word-wrap">
+            <span class="menu-check visible">✓</span>
+            <span class="menu-label">Word Wrap</span>
+          </button>
+          <div class="menu-separator"></div>
+          <!-- Font Size Submenu -->
+          <div class="menu-submenu">
+            <button class="menu-action">
+              <span class="menu-label">Font Size</span>
+            </button>
+            <div class="menu-dropdown">
+              <button class="menu-action" data-action="font-size-12"><span class="menu-label">12px</span></button>
+              <button class="menu-action" data-action="font-size-14"><span class="menu-label">14px (Default)</span></button>
+              <button class="menu-action" data-action="font-size-16"><span class="menu-label">16px</span></button>
+              <button class="menu-action" data-action="font-size-18"><span class="menu-label">18px</span></button>
+              <button class="menu-action" data-action="font-size-20"><span class="menu-label">20px</span></button>
+              <button class="menu-action" data-action="font-size-24"><span class="menu-label">24px</span></button>
+            </div>
+          </div>
+          <!-- Tab Size Submenu -->
+          <div class="menu-submenu">
+            <button class="menu-action">
+              <span class="menu-label">Tab Size</span>
+            </button>
+            <div class="menu-dropdown">
+              <button class="menu-action" data-action="tab-size-2"><span class="menu-label">2 Spaces</span></button>
+              <button class="menu-action" data-action="tab-size-4"><span class="menu-label">4 Spaces (Default)</span></button>
+              <button class="menu-action" data-action="tab-size-8"><span class="menu-label">8 Spaces</span></button>
+            </div>
+          </div>
+          <!-- Font Family Submenu -->
+          <div class="menu-submenu">
+            <button class="menu-action">
+              <span class="menu-label">Font Family</span>
+            </button>
+            <div class="menu-dropdown">
+              <button class="menu-action" data-action="font-cascadia"><span class="menu-label">Cascadia Code</span></button>
+              <button class="menu-action" data-action="font-consolas"><span class="menu-label">Consolas</span></button>
+              <button class="menu-action" data-action="font-courier"><span class="menu-label">Courier New</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View Menu -->
+      <div class="menu-item">
+        <button class="menu-trigger">View</button>
+        <div class="menu-dropdown">
+          <button class="menu-action checked" data-action="view-raw">
+            <span class="menu-check visible">✓</span>
+            <span class="menu-label">Raw Mode</span>
+            <span class="menu-shortcut">Ctrl+1</span>
+          </button>
+          <button class="menu-action" data-action="view-preview">
+            <span class="menu-check">✓</span>
+            <span class="menu-label">Preview Mode</span>
+            <span class="menu-shortcut">Ctrl+2</span>
+          </button>
+          <button class="menu-action" data-action="view-split">
+            <span class="menu-check">✓</span>
+            <span class="menu-label">Split Mode</span>
+            <span class="menu-shortcut">Ctrl+3</span>
+          </button>
+          <div class="menu-separator"></div>
+          <button class="menu-action" data-action="theme-toggle">
+            <span class="menu-check">✓</span>
+            <span class="menu-label">Dark Mode</span>
+          </button>
+          <div class="menu-separator"></div>
+          <button class="menu-action" data-action="zoom-in">
+            <span class="menu-label">Zoom In</span>
+            <span class="menu-shortcut">Ctrl+=</span>
+          </button>
+          <button class="menu-action" data-action="zoom-out">
+            <span class="menu-label">Zoom Out</span>
+            <span class="menu-shortcut">Ctrl+-</span>
+          </button>
+          <button class="menu-action" data-action="zoom-reset">
+            <span class="menu-label">Reset Zoom</span>
+            <span class="menu-shortcut">Ctrl+0</span>
+          </button>
+          <div class="menu-separator"></div>
+          <button class="menu-action checked" data-action="toggle-statusbar">
+            <span class="menu-check visible">✓</span>
+            <span class="menu-label">Status Bar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Help Menu -->
+      <div class="menu-item">
+        <button class="menu-trigger">Help</button>
+        <div class="menu-dropdown">
+          <button class="menu-action" data-action="md-cheatsheet">
+            <span class="menu-label">Markdown Cheatsheet</span>
+          </button>
+          <button class="menu-action" data-action="latex-cheatsheet">
+            <span class="menu-label">LaTeX Cheatsheet</span>
+          </button>
+          <button class="menu-action" data-action="shortcuts-help">
+            <span class="menu-label">Keyboard Shortcuts</span>
+          </button>
+          <div class="menu-separator"></div>
+          <button class="menu-action" data-action="about">
+            <span class="menu-label">About MD Notepad</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== Main Content ====== -->
+    <div class="main-content">
+      <!-- Find Bar (floats on top) -->
+      <div class="find-bar" id="find-bar">
+        <div class="find-row">
+          <input type="text" class="find-input" id="find-input" placeholder="Find..." aria-label="Find">
+          <span class="find-count"></span>
+          <button class="find-toggle" id="find-case" title="Match Case">Aa</button>
+          <button class="find-toggle" id="find-regex" title="Use Regular Expression">.*</button>
+          <button class="find-btn" id="find-prev" title="Previous Match (Shift+Enter)">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8.5L7 4.5L11 8.5"/></svg>
+          </button>
+          <button class="find-btn" id="find-next" title="Next Match (Enter)">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5.5L7 9.5L11 5.5"/></svg>
+          </button>
+          <button class="find-btn" id="find-close" title="Close (Escape)">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/></svg>
+          </button>
+        </div>
+        <div class="find-row find-replace-row" style="display:none;">
+          <input type="text" class="find-input" id="replace-input" placeholder="Replace..." aria-label="Replace">
+          <button class="find-btn" id="replace-one" title="Replace">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7h5M10 4v6M7 7l3-3M7 7l3 3"/></svg>
+          </button>
+          <button class="find-btn" id="replace-all" title="Replace All">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5h4M1 9h4M8 3v8M12 3v8M5 5l3-2M5 5l3 2M5 9l3-2M5 9l3 2"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Editor Pane -->
+      <div class="editor-pane">
+        <div class="line-numbers">
+          <div class="line-number">1</div>
+        </div>
+        <textarea class="editor-textarea word-wrap"
+                  id="editor-textarea"
+                  spellcheck="false"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  placeholder="Start writing Markdown here..."></textarea>
+      </div>
+
+      <!-- Split Handle -->
+      <div class="split-handle" style="display:none;"></div>
+
+      <!-- Preview Pane -->
+      <div class="preview-pane hidden">
+        <div class="preview-content"></div>
+      </div>
+    </div>
+
+    <!-- ====== Status Bar ====== -->
+    <div class="statusbar">
+      <div class="statusbar-left">
+        <span class="statusbar-item" id="status-position">Ln 1, Col 1</span>
+        <span class="statusbar-separator"></span>
+        <span class="statusbar-item" id="status-words">0 words, 0 chars</span>
+      </div>
+      <div class="statusbar-right">
+        <span class="statusbar-item" id="status-encoding">UTF-8</span>
+        <span class="statusbar-separator"></span>
+        <span class="statusbar-item" id="status-filetype">Markdown</span>
+        <span class="statusbar-separator"></span>
+        <span class="statusbar-item clickable" id="status-viewmode" title="Click to switch view mode">Raw</span>
+        <span class="statusbar-separator"></span>
+        <span class="statusbar-item" id="status-zoom">100%</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ====== Modals ====== -->
+
+  <!-- Markdown Cheatsheet -->
+  <div class="modal-overlay" id="md-cheatsheet-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span>Markdown Cheatsheet</span>
+        <button class="modal-close dialog-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <h3>Headings</h3>
+        <table>
+          <tr><td># Heading 1</td><td>Largest heading</td></tr>
+          <tr><td>## Heading 2</td><td>Second largest</td></tr>
+          <tr><td>### Heading 3</td><td>Third largest</td></tr>
+        </table>
+
+        <h3>Text Formatting</h3>
+        <table>
+          <tr><td>**bold**</td><td><strong>bold</strong></td></tr>
+          <tr><td>*italic*</td><td><em>italic</em></td></tr>
+          <tr><td>~~strikethrough~~</td><td><del>strikethrough</del></td></tr>
+          <tr><td>`inline code`</td><td><code>inline code</code></td></tr>
+        </table>
+
+        <h3>Links & Images</h3>
+        <table>
+          <tr><td>[text](url)</td><td>Hyperlink</td></tr>
+          <tr><td>![alt](url)</td><td>Image</td></tr>
+        </table>
+
+        <h3>Lists</h3>
+        <table>
+          <tr><td>- item</td><td>Unordered list</td></tr>
+          <tr><td>1. item</td><td>Ordered list</td></tr>
+          <tr><td>- [ ] task</td><td>Task list (GFM)</td></tr>
+          <tr><td>- [x] done</td><td>Completed task</td></tr>
+        </table>
+
+        <h3>Other</h3>
+        <table>
+          <tr><td>> quote</td><td>Blockquote</td></tr>
+          <tr><td>---</td><td>Horizontal rule</td></tr>
+          <tr><td>```lang</td><td>Code block (with syntax highlighting)</td></tr>
+          <tr><td>| A | B |</td><td>Table (GFM)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- LaTeX Cheatsheet -->
+  <div class="modal-overlay" id="latex-cheatsheet-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span>LaTeX Math Cheatsheet</span>
+        <button class="modal-close dialog-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <h3>Inline Math</h3>
+        <table>
+          <tr><td>$E = mc^2$</td><td>Wrap with single $ signs</td></tr>
+          <tr><td>$\alpha, \beta, \gamma$</td><td>Greek letters</td></tr>
+        </table>
+
+        <h3>Display Math</h3>
+        <table>
+          <tr><td>$$\int_0^1 x^2\,dx$$</td><td>Wrap with double $$ signs</td></tr>
+          <tr><td>$$\sum_{i=1}^{n} i$$</td><td>Summation</td></tr>
+        </table>
+
+        <h3>Common Symbols</h3>
+        <table>
+          <tr><td>\frac{a}{b}</td><td>Fraction</td></tr>
+          <tr><td>\sqrt{x}</td><td>Square root</td></tr>
+          <tr><td>x^{2}</td><td>Superscript</td></tr>
+          <tr><td>x_{i}</td><td>Subscript</td></tr>
+          <tr><td>\pm, \times, \div</td><td>Operators</td></tr>
+          <tr><td>\leq, \geq, \neq</td><td>Comparisons</td></tr>
+          <tr><td>\infty</td><td>Infinity</td></tr>
+        </table>
+
+        <h3>Matrices</h3>
+        <table>
+          <tr><td>\begin{pmatrix} a & b \\ c & d \end{pmatrix}</td><td>Matrix</td></tr>
+        </table>
+
+        <h3>Environments</h3>
+        <table>
+          <tr><td>\begin{aligned} ... \end{aligned}</td><td>Aligned equations</td></tr>
+          <tr><td>\begin{cases} ... \end{cases}</td><td>Piecewise functions</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts -->
+  <div class="modal-overlay" id="shortcuts-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <span>Keyboard Shortcuts</span>
+        <button class="modal-close dialog-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <h3>File</h3>
+        <table>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>New file</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Open file</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Save</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Save As</td></tr>
+        </table>
+
+        <h3>Edit</h3>
+        <table>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Undo</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Redo</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Find</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>H</kbd></td><td>Find & Replace</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd></td><td>Go to Line</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td>Select All</td></tr>
+        </table>
+
+        <h3>View</h3>
+        <table>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd></td><td>Raw mode</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>2</kbd></td><td>Preview mode</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>3</kbd></td><td>Split mode</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>=</kbd></td><td>Zoom in</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>-</kbd></td><td>Zoom out</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>0</kbd></td><td>Reset zoom</td></tr>
+        </table>
+
+        <h3>Editor</h3>
+        <table>
+          <tr><td><kbd>Tab</kbd></td><td>Indent</td></tr>
+          <tr><td><kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Outdent</td></tr>
+          <tr><td><kbd>Enter</kbd></td><td>Auto-indent / Continue list</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <div class="modal-overlay" id="about-modal">
+    <div class="modal" style="max-width: 420px;">
+      <div class="modal-header">
+        <span>About MD Notepad</span>
+        <button class="modal-close dialog-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" style="text-align: center; padding: 32px;">
+        <img src="assets/icon.svg" alt="MD Notepad" style="width: 64px; height: 64px; margin-bottom: 16px;">
+        <h2 style="margin: 0 0 4px; font-size: 20px; color: var(--accent);">MD Notepad</h2>
+        <p style="margin: 0 0 16px; color: var(--menu-shortcut-text); font-size: 13px;">Version 1.0.0</p>
+        <p style="font-size: 13px; line-height: 1.6; color: var(--dialog-text);">
+          A lightweight, modern Markdown editor with LaTeX support.<br>
+          Built with ❤️ using pure HTML, CSS, and JavaScript.
+        </p>
+        <p style="margin-top: 16px; font-size: 12px; color: var(--menu-shortcut-text);">
+          Powered by <a href="https://marked.js.org" target="_blank" style="color: var(--accent);">marked.js</a>,
+          <a href="https://katex.org" target="_blank" style="color: var(--accent);">KaTeX</a>, and
+          <a href="https://highlightjs.org" target="_blank" style="color: var(--accent);">highlight.js</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

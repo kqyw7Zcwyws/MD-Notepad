@@ -1,0 +1,196 @@
+/* ============================================
+   MD Notepad — Theme Variables
+   ============================================ */
+
+/* Light Theme (Default) */
+:root {
+  --color-scheme: light;
+
+  /* Window chrome */
+  --titlebar-bg: #f0f0f0;
+  --titlebar-text: #1a1a1a;
+  --titlebar-inactive-text: #999999;
+  --titlebar-btn-hover: #e5e5e5;
+  --titlebar-close-hover: #e81123;
+  --titlebar-close-hover-text: #ffffff;
+
+  /* Menu */
+  --menu-bg: #f9f9f9;
+  --menu-text: #1a1a1a;
+  --menu-hover-bg: #e5f3ff;
+  --menu-hover-text: #1a1a1a;
+  --menu-separator: #e0e0e0;
+  --menu-shortcut-text: #888888;
+  --menu-dropdown-bg: #ffffff;
+  --menu-dropdown-shadow: rgba(0, 0, 0, 0.16);
+  --menu-check: #0078d4;
+
+  /* Editor */
+  --editor-bg: #ffffff;
+  --editor-text: #1e1e1e;
+  --editor-caret: #1e1e1e;
+  --editor-selection: #add6ff;
+  --editor-line-number: #999999;
+  --editor-line-number-bg: #f5f5f5;
+  --editor-gutter-border: #e0e0e0;
+  --editor-active-line: #f5f5f5;
+
+  /* Preview */
+  --preview-bg: #ffffff;
+  --preview-text: #24292f;
+  --preview-heading: #1a1a1a;
+  --preview-link: #0078d4;
+  --preview-link-hover: #005a9e;
+  --preview-code-bg: #f6f8fa;
+  --preview-code-text: #24292f;
+  --preview-code-border: #e1e4e8;
+  --preview-blockquote-border: #dfe2e5;
+  --preview-blockquote-text: #6a737d;
+  --preview-table-border: #d0d7de;
+  --preview-table-header-bg: #f6f8fa;
+  --preview-table-alt-bg: #f6f8fa;
+  --preview-hr: #d0d7de;
+
+  /* Status bar */
+  --statusbar-bg: #0078d4;
+  --statusbar-text: #ffffff;
+  --statusbar-hover: rgba(255, 255, 255, 0.1);
+  --statusbar-separator: rgba(255, 255, 255, 0.3);
+
+  /* Dialog / Modal */
+  --dialog-bg: #ffffff;
+  --dialog-text: #1a1a1a;
+  --dialog-border: #d1d1d1;
+  --dialog-overlay: rgba(0, 0, 0, 0.4);
+  --dialog-input-bg: #ffffff;
+  --dialog-input-border: #cccccc;
+  --dialog-input-focus: #0078d4;
+
+  /* Buttons */
+  --btn-primary-bg: #0078d4;
+  --btn-primary-text: #ffffff;
+  --btn-primary-hover: #106ebe;
+  --btn-secondary-bg: #f0f0f0;
+  --btn-secondary-text: #1a1a1a;
+  --btn-secondary-hover: #e0e0e0;
+  --btn-secondary-border: #cccccc;
+
+  /* Scrollbar */
+  --scrollbar-track: #f1f1f1;
+  --scrollbar-thumb: #c1c1c1;
+  --scrollbar-thumb-hover: #a8a8a8;
+
+  /* Accent */
+  --accent: #0078d4;
+  --accent-hover: #106ebe;
+  --accent-light: #e5f3ff;
+
+  /* Misc */
+  --border-color: #e0e0e0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.12);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.16);
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+
+  /* Transitions */
+  --transition-fast: 0.1s ease;
+  --transition-normal: 0.2s ease;
+  --transition-slow: 0.3s ease;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  --color-scheme: dark;
+
+  --titlebar-bg: #2d2d2d;
+  --titlebar-text: #ffffff;
+  --titlebar-inactive-text: #888888;
+  --titlebar-btn-hover: #3e3e3e;
+  --titlebar-close-hover: #e81123;
+  --titlebar-close-hover-text: #ffffff;
+
+  --menu-bg: #2d2d2d;
+  --menu-text: #e0e0e0;
+  --menu-hover-bg: #3e3e3e;
+  --menu-hover-text: #ffffff;
+  --menu-separator: #404040;
+  --menu-shortcut-text: #808080;
+  --menu-dropdown-bg: #252526;
+  --menu-dropdown-shadow: rgba(0, 0, 0, 0.5);
+  --menu-check: #3facff;
+
+  --editor-bg: #1e1e1e;
+  --editor-text: #d4d4d4;
+  --editor-caret: #d4d4d4;
+  --editor-selection: #264f78;
+  --editor-line-number: #858585;
+  --editor-line-number-bg: #1e1e1e;
+  --editor-gutter-border: #333333;
+  --editor-active-line: #282828;
+
+  --preview-bg: #1e1e1e;
+  --preview-text: #d4d4d4;
+  --preview-heading: #e0e0e0;
+  --preview-link: #3facff;
+  --preview-link-hover: #6dc0ff;
+  --preview-code-bg: #2d2d2d;
+  --preview-code-text: #d4d4d4;
+  --preview-code-border: #404040;
+  --preview-blockquote-border: #505050;
+  --preview-blockquote-text: #a0a0a0;
+  --preview-table-border: #404040;
+  --preview-table-header-bg: #2d2d2d;
+  --preview-table-alt-bg: #252525;
+  --preview-hr: #404040;
+
+  --statusbar-bg: #007acc;
+  --statusbar-text: #ffffff;
+  --statusbar-hover: rgba(255, 255, 255, 0.12);
+  --statusbar-separator: rgba(255, 255, 255, 0.25);
+
+  --dialog-bg: #2d2d2d;
+  --dialog-text: #e0e0e0;
+  --dialog-border: #404040;
+  --dialog-overlay: rgba(0, 0, 0, 0.6);
+  --dialog-input-bg: #3c3c3c;
+  --dialog-input-border: #555555;
+  --dialog-input-focus: #3facff;
+
+  --btn-primary-bg: #0078d4;
+  --btn-primary-text: #ffffff;
+  --btn-primary-hover: #1a8ae8;
+  --btn-secondary-bg: #3c3c3c;
+  --btn-secondary-text: #e0e0e0;
+  --btn-secondary-hover: #4a4a4a;
+  --btn-secondary-border: #555555;
+
+  --scrollbar-track: #1e1e1e;
+  --scrollbar-thumb: #424242;
+  --scrollbar-thumb-hover: #555555;
+
+  --accent: #3facff;
+  --accent-hover: #6dc0ff;
+  --accent-light: #1a3a5c;
+
+  --border-color: #404040;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+/* Transition for theme switching */
+body,
+body * {
+  transition: background-color var(--transition-slow),
+              color var(--transition-slow),
+              border-color var(--transition-slow);
+}
+
+/* Exception: don't transition text input/editing */
+textarea,
+.editor-textarea {
+  transition: background-color var(--transition-slow),
+              color var(--transition-fast) !important;
+}
